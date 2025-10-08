@@ -1,0 +1,628 @@
+body {
+    margin: 0;
+    background: linear-gradient(135deg, #1B244A 0%, #2C3E50 50%, #1B244A 100%);
+    min-height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow-x: hidden;
+}
+
+.container {
+    display: flex;
+    justify-content: space-around;
+    align-items: flex-start;
+    margin-top: 30px;
+    padding: 0 20px;
+    position: relative;
+}
+
+.container::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent 0%, #F94F6D 20%, #9AABD8 50%, #F94F6D 80%, transparent 100%);
+    border-radius: 2px;
+}
+.team-1, .team-2 {
+    width: 149px;
+    height: 60px;
+    color: #FFFFFF;
+    font-family: 'Arial Black', Arial, sans-serif;
+    font-weight: 900;
+    font-size: 32px;
+    line-height: 1.2;
+    letter-spacing: 2px;
+    text-align: center;
+    background: linear-gradient(145deg, #2C3E50, #1B244A);
+    border-radius: 12px;
+    border: 3px solid #9AABD8;
+    box-shadow: 
+        0 8px 20px rgba(0, 0, 0, 0.3),
+        inset 0 2px 4px rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.team-1::before, .team-2::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transition: left 0.5s ease;
+}
+
+.team-1:hover::before, .team-2:hover::before {
+    left: 100%;
+}
+
+.team-1:hover, .team-2:hover {
+    transform: translateY(-2px);
+    box-shadow: 
+        0 12px 25px rgba(0, 0, 0, 0.4),
+        inset 0 2px 4px rgba(255, 255, 255, 0.2);
+}
+.score-rectangles{
+    display: flex;
+    justify-content: space-around;
+    margin-top: 30px;
+    padding: 0 20px;
+}
+
+.score-rectangle-style{
+    width: 180px;
+    height: 140px;
+    border-radius: 15px;
+    text-align: center;
+    background: linear-gradient(145deg, #000000, #1a0000);
+    border: 4px solid #F94F6D;
+    box-shadow: 
+        0 0 20px rgba(249, 79, 109, 0.4),
+        inset 0 0 20px rgba(249, 79, 109, 0.1),
+        0 8px 25px rgba(0, 0, 0, 0.5);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.score-rectangle-style::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, #F94F6D, #FF6B9D, #F94F6D);
+    border-radius: 15px;
+    z-index: -1;
+    animation: borderGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes borderGlow {
+    0% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+.score-rectangle-style:hover {
+    transform: scale(1.05);
+    box-shadow: 
+        0 0 30px rgba(249, 79, 109, 0.6),
+        inset 0 0 30px rgba(249, 79, 109, 0.2),
+        0 12px 35px rgba(0, 0, 0, 0.6);
+}
+#home-score, #away-score {
+    width: 100%;
+    font-size: 85px;
+    font-family: 'Cursed Timer ULiL', 'Orbitron', monospace;
+    color: #F94F6D;
+    font-weight: 400;
+    text-shadow: 
+        0 0 10px #F94F6D,
+        0 0 20px #F94F6D,
+        0 0 30px rgba(249, 79, 109, 0.5);
+    transition: all 0.3s ease;
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5));
+}
+
+.score-update {
+    animation: scoreFlash 0.6s ease-out;
+}
+
+@keyframes scoreFlash {
+    0% { 
+        transform: scale(1); 
+        text-shadow: 
+            0 0 10px #F94F6D,
+            0 0 20px #F94F6D,
+            0 0 30px rgba(249, 79, 109, 0.5);
+    }
+    50% { 
+        transform: scale(1.2); 
+        text-shadow: 
+            0 0 20px #F94F6D,
+            0 0 40px #F94F6D,
+            0 0 60px #F94F6D,
+            0 0 80px rgba(249, 79, 109, 0.8);
+    }
+    100% { 
+        transform: scale(1); 
+        text-shadow: 
+            0 0 10px #F94F6D,
+            0 0 20px #F94F6D,
+            0 0 30px rgba(249, 79, 109, 0.5);
+    }
+}
+.score-incrementer-container{
+    margin:26px 0 0 0;
+    display: flex;
+    justify-content: space-around;
+}
+.score-incrementer-home{
+    display: flex;
+    width: 155px;
+    height: 45px;
+    justify-content: space-around;
+    color: #9AABD8;
+    align-items: center;
+    /* gap:10px; */
+}
+.score-incrementer-away{
+    display: flex;
+    width: 155px;
+    height: 45px;
+    justify-content: space-around;
+    color: #9AABD8;
+    /* gap:20px; */
+}
+.incrementers{
+    border: 3px solid #9AABD8;
+    font-family: 'Arial Black', Arial, sans-serif;
+    background: linear-gradient(145deg, #2C3E50, #1B244A);
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    color: #9AABD8;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 
+        0 4px 12px rgba(0, 0, 0, 0.3),
+        inset 0 2px 4px rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.incrementers::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: radial-gradient(circle, rgba(154, 171, 216, 0.3), transparent);
+    transition: all 0.3s ease;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.incrementers:hover {
+    transform: translateY(-3px) scale(1.05);
+    background: linear-gradient(145deg, #9AABD8, #7A8FC7);
+    color: #1B244A;
+    box-shadow: 
+        0 6px 20px rgba(154, 171, 216, 0.4),
+        0 8px 25px rgba(0, 0, 0, 0.4);
+    border-color: #FFFFFF;
+}
+
+.incrementers:hover::before {
+    width: 100px;
+    height: 100px;
+}
+
+.incrementers:active {
+    transform: translateY(-1px) scale(1.02);
+    box-shadow: 
+        0 2px 8px rgba(154, 171, 216, 0.3),
+        0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+#reset-btn{
+    display: block;
+    border: 3px solid #F94F6D;
+    background: linear-gradient(145deg, #1a0000, #080001);
+    color: #F94F6D;
+    margin: 35px auto;
+    width: 220px;
+    height: 60px;
+    border-radius: 15px;
+    font-family: 'Arial Black', Arial, sans-serif;
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 
+        0 0 15px rgba(249, 79, 109, 0.3),
+        0 6px 20px rgba(0, 0, 0, 0.4),
+        inset 0 2px 4px rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+#reset-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(249, 79, 109, 0.3), transparent);
+    transition: left 0.5s ease;
+}
+
+#reset-btn:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(145deg, #F94F6D, #FF6B9D);
+    color: #000000;
+    border-color: #FFFFFF;
+    box-shadow: 
+        0 0 25px rgba(249, 79, 109, 0.6),
+        0 10px 30px rgba(0, 0, 0, 0.5),
+        inset 0 2px 4px rgba(255, 255, 255, 0.2);
+}
+
+#reset-btn:hover::before {
+    left: 100%;
+}
+
+#reset-btn:active {
+    transform: translateY(-1px);
+    box-shadow: 
+        0 0 20px rgba(249, 79, 109, 0.5),
+        0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+/* Timer Section Styles */
+.timer-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    background: linear-gradient(145deg, rgba(44, 62, 80, 0.8), rgba(27, 36, 74, 0.8));
+    padding: 25px;
+    border-radius: 20px;
+    border: 3px solid rgba(154, 171, 216, 0.3);
+    box-shadow: 
+        0 10px 30px rgba(0, 0, 0, 0.4),
+        inset 0 2px 8px rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    position: relative;
+}
+
+.timer-section::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, #9AABD8, #F94F6D, #9AABD8);
+    border-radius: 20px;
+    z-index: -1;
+    opacity: 0.3;
+    animation: timerGlow 4s ease-in-out infinite alternate;
+}
+
+@keyframes timerGlow {
+    0% { opacity: 0.2; }
+    100% { opacity: 0.5; }
+}
+
+.period-display {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #EEEEEE;
+}
+
+.period-label {
+    font-family: Verdana;
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+#period-counter {
+    font-family: Cursed Timer ULiL;
+    font-size: 36px;
+    color: #F94F6D;
+    background-color: #080001;
+    padding: 5px 15px;
+    border-radius: 5px;
+    min-width: 40px;
+    text-align: center;
+}
+
+.game-clock {
+    background: linear-gradient(145deg, #000000, #1a0000);
+    padding: 15px 30px;
+    border-radius: 15px;
+    border: 4px solid #9AABD8;
+    box-shadow: 
+        0 0 20px rgba(154, 171, 216, 0.4),
+        inset 0 0 15px rgba(154, 171, 216, 0.1),
+        0 8px 25px rgba(0, 0, 0, 0.5);
+    position: relative;
+    overflow: hidden;
+}
+
+.game-clock::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(154, 171, 216, 0.2), transparent);
+    animation: clockSweep 3s ease-in-out infinite;
+}
+
+@keyframes clockSweep {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+#game-timer {
+    font-family: 'Cursed Timer ULiL', 'Orbitron', monospace;
+    font-size: 52px;
+    color: #F94F6D;
+    font-weight: 400;
+    text-shadow: 
+        0 0 15px #F94F6D,
+        0 0 25px rgba(249, 79, 109, 0.5);
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5));
+    transition: all 0.3s ease;
+}
+
+.shot-clock {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: #EEEEEE;
+}
+
+.shot-label {
+    font-family: Verdana;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+#shot-timer {
+    font-family: Cursed Timer ULiL;
+    font-size: 32px;
+    color: #F94F6D;
+    background-color: #080001;
+    padding: 5px 12px;
+    border-radius: 5px;
+    min-width: 50px;
+    text-align: center;
+    border: 1px solid #9AABD8;
+}
+
+#shot-timer.warning {
+    color: #FF6B35;
+    animation: blink 0.5s infinite;
+}
+
+#shot-timer.critical {
+    color: #FF0000;
+    animation: blink 0.3s infinite;
+}
+
+@keyframes blink {
+    0% { opacity: 1; }
+    50% { opacity: 0.3; }
+    100% { opacity: 1; }
+}
+
+/* Timer Controls */
+.timer-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.game-timer-controls, .shot-timer-controls {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.timer-btn {
+    border: 3px solid #9AABD8;
+    font-family: 'Arial Black', Arial, sans-serif;
+    background: linear-gradient(145deg, #2C3E50, #1B244A);
+    padding: 12px 20px;
+    border-radius: 12px;
+    color: #9AABD8;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 
+        0 4px 12px rgba(0, 0, 0, 0.3),
+        inset 0 2px 4px rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+    letter-spacing: 1px;
+}
+
+.timer-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: radial-gradient(circle, rgba(154, 171, 216, 0.3), transparent);
+    transition: all 0.3s ease;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.timer-btn:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(145deg, #9AABD8, #7A8FC7);
+    color: #1B244A;
+    box-shadow: 
+        0 6px 18px rgba(154, 171, 216, 0.4),
+        0 8px 25px rgba(0, 0, 0, 0.4);
+    border-color: #FFFFFF;
+}
+
+.timer-btn:hover::before {
+    width: 150px;
+    height: 150px;
+}
+
+.timer-btn:active {
+    transform: translateY(0);
+    box-shadow: 
+        0 2px 8px rgba(154, 171, 216, 0.3),
+        0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.timer-btn.active {
+    background: linear-gradient(145deg, #F94F6D, #FF6B9D);
+    border-color: #F94F6D;
+    color: #FFFFFF;
+    box-shadow: 
+        0 0 20px rgba(249, 79, 109, 0.5),
+        0 6px 20px rgba(0, 0, 0, 0.4);
+    animation: activeGlow 2s ease-in-out infinite alternate;
+}
+
+@keyframes activeGlow {
+    0% { box-shadow: 0 0 15px rgba(249, 79, 109, 0.4), 0 6px 20px rgba(0, 0, 0, 0.4); }
+    100% { box-shadow: 0 0 25px rgba(249, 79, 109, 0.7), 0 6px 20px rgba(0, 0, 0, 0.4); }
+}
+
+.shot-btn {
+    background: linear-gradient(145deg, #1a0000, #080001);
+    border-color: #F94F6D;
+    color: #F94F6D;
+}
+
+.shot-btn:hover {
+    background: linear-gradient(145deg, #F94F6D, #FF6B9D);
+    color: #000000;
+    border-color: #FFFFFF;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+        gap: 20px;
+        align-items: center;
+        padding: 0 10px;
+    }
+    
+    .team-1, .team-2 {
+        width: 200px;
+        font-size: 24px;
+    }
+    
+    .timer-section {
+        order: -1;
+        padding: 20px;
+        width: 90%;
+        max-width: 300px;
+    }
+    
+    #game-timer {
+        font-size: 40px;
+    }
+    
+    .score-rectangles {
+        flex-direction: column;
+        gap: 20px;
+        align-items: center;
+    }
+    
+    .score-rectangle-style {
+        width: 200px;
+        height: 120px;
+    }
+    
+    #home-score, #away-score {
+        font-size: 70px;
+    }
+    
+    .score-incrementer-container {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .timer-controls {
+        padding: 0 20px;
+    }
+    
+    .game-timer-controls, .shot-timer-controls {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+    
+    .timer-btn {
+        padding: 10px 16px;
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 480px) {
+    .team-1, .team-2 {
+        width: 150px;
+        font-size: 20px;
+        height: 50px;
+    }
+    
+    .score-rectangle-style {
+        width: 150px;
+        height: 100px;
+    }
+    
+    #home-score, #away-score {
+        font-size: 55px;
+    }
+    
+    .incrementers {
+        width: 40px;
+        height: 40px;
+        font-size: 14px;
+    }
+    
+    #reset-btn {
+        width: 180px;
+        height: 50px;
+        font-size: 16px;
+    }
+}

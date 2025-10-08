@@ -1,0 +1,78 @@
+<html>
+    <head>
+        <link href="https://fonts.cdnfonts.com/css/cursed-timer-ulil" rel="stylesheet">
+        <link rel="stylesheet" href="index.css">
+    </head>
+    <body>
+        <div class="container">
+            <div>
+                <h3 class="team-1">HOME</h3>
+            </div>
+            <div class="timer-section">
+                <div class="period-display">
+                    <span class="period-label">PERIOD</span>
+                    <span id="period-counter">1</span>
+                </div>
+                <div class="game-clock">
+                    <span id="game-timer">12:00</span>
+                </div>
+                <div class="shot-clock">
+                    <span class="shot-label">SHOT</span>
+                    <span id="shot-timer">24</span>
+                </div>
+            </div>
+            <div>
+                <h3 class="team-2">GUEST</h3>
+            </div>
+        </div>
+        <div class="score-rectangles">
+            <div class="score-rectangle-style">
+                <span id="home-score">0</span>
+            </div>
+            <div class="score-rectangle-style">
+                <span id="away-score">0</span>
+            </div>
+        </div>
+        <div class="score-incrementer-container">
+            <div class="score-incrementer-home">
+                <div id="score-incrementer-home-item1">
+                    <button id="plusone-incrementer-home" onclick="plusOneHome()" class="incrementers">+1</button>
+                </div>
+                <div id="score-incrementer-home-item2">
+                    <button id="plustwo-incrementer-home" onclick="plusTwoHome()" class="incrementers">+2</button>
+                </div>
+                <div id="score-incrementer-home-item3">
+                    <button id="plusthree-incrementer-home" onclick="plusThreeHome()" class="incrementers">+3</button>
+                </div>
+            </div>
+            <div class="score-incrementer-away">
+                <div id="score-incrementer-away-item1">
+                    <button id="plusone-incrementer-away" onclick="plusOneAway()" class="incrementers">+1</button>
+                </div>
+                <div id="score-incrementer-away-item2">
+                    <button id="plustwo-incrementer-away" onclick="plusTwoAway()" class="incrementers">+2</button>
+                </div>
+                <div id="score-incrementer-away-item3">
+                    <button id="plusthree-incrementer-away" onclick="plusThreeAway()" class="incrementers">+3</button>
+                </div>
+            </div>
+        </div>
+        <div class ="reset-button-div">
+            <button id="reset-btn" onclick="resetScore()"> Reset </button>
+        </div>
+        
+        <div class="timer-controls">
+            <div class="game-timer-controls">
+                <button id="start-pause-btn" onclick="toggleGameTimer()" class="timer-btn">START</button>
+                <button id="reset-game-timer-btn" onclick="resetGameTimer()" class="timer-btn">RESET</button>
+                <button id="next-period-btn" onclick="nextPeriod()" class="timer-btn">NEXT PERIOD</button>
+            </div>
+            <div class="shot-timer-controls">
+                <button id="start-shot-btn" onclick="startShotClock()" class="timer-btn shot-btn">SHOT START</button>
+                <button id="reset-shot-btn" onclick="resetShotClock()" class="timer-btn shot-btn">SHOT RESET</button>
+            </div>
+        </div>
+        
+        <script src="index.js"></script>
+    </body>
+</html>
